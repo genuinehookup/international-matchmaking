@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const startBtn = document.getElementById('startBtn');
     const landingHero = document.getElementById('landingHero');
     const mainContent = document.getElementById('mainContent');
-    const titleTicker = document.getElementById('titleTicker');
     const locationBtn = document.getElementById('locationBtn');
+    const smallTitle = document.getElementById('smallTitle'); // NEW SMALL TITLE
 
     // MODALS
     const locationModal = document.getElementById('locationModal');
@@ -52,12 +52,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- START BUTTON LOGIC ---
     if (startBtn) {
         startBtn.addEventListener('click', async () => {
+            // 1. Hide landing page and small title
             landingHero.classList.add('hidden');
-            if (titleTicker) titleTicker.classList.add('hidden');
+            if (smallTitle) smallTitle.classList.add('hidden');
+            
+            // 2. Show main content
             mainContent.classList.remove('hidden');
+            
+            // 3. Show the Location link
             if (locationBtn) locationBtn.classList.remove('hidden');
+            
+            // 4. Scroll to top
             window.scrollTo(0, 0); 
 
+            // 5. Load profiles
             try {
                 const response = await fetch('profiles.json');
                 if (!response.ok) throw new Error("Could not load profiles.json.");
@@ -245,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         proceedBtn.disabled = !this.checked;
     });
 
-    // --- DISPLAY MATCHES (The Logic for Different Layouts) ---
+    // --- DISPLAY MATCHES ---
     function displayMatches(matches) {
         const grid = document.getElementById('profileGrid');
         grid.innerHTML = ''; 
@@ -255,11 +263,9 @@ document.addEventListener('DOMContentLoaded', () => {
         matches.forEach(profile => {
             const card = document.createElement('div');
             
-            // IF THE PROFILE HAS LAYOUT "LETTER", USE SPECIAL DESIGN
             if (profile.layout === "letter") {
                 card.className = 'profile-card letter-style-card';
                 
-                // Convert HIV to simple language
                 let hivText = profile.hiv || "Unknown";
                 if (hivText === "Negative") hivText = "Negative (No disease)";
                 if (hivText === "Positive") hivText = "Positive (Sick)";
@@ -288,7 +294,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p>📍 ${profile.location}</p>
                         </div>
 
-                        <!-- THE NEW QUICK FACTS STRIP -->
                         <div class="quick-facts-strip">
                             <span>💼 ${profile.profession}</span>
                             <span>🩺 HIV: ${hivText}</span>
@@ -298,7 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span>💕 ${profile.sexuality}</span>
                         </div>
 
-                        <!-- THE LETTER STYLE TEXT -->
                         <div class="letter-body">
                             <p><strong>About Me:</strong><br>${profile.lookingFor}</p>
                             <p><strong>My Intentions:</strong><br>${profile.intentions}</p>
@@ -308,7 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
             } else {
-                // STANDARD LAYOUT FOR EVERYONE ELSE
                 card.className = 'profile-card';
                 card.innerHTML = `
                     <div class="card-top-bar">
