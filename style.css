@@ -360,7 +360,7 @@ main {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.results-section h2 { font-size: 2.5rem; margin-bottom: 10px; }
+.results-section h2 { font-size: 2.5rem; margin-bottom: 10px; color: var(--text-white); }
 .results-section > p { color: var(--text-muted); margin-bottom: 20px; }
 
 /* --- THE LIVE TICKER --- */
@@ -415,7 +415,7 @@ main {
 .ticker-item .dot { color: var(--accent-green); font-size: 1.2rem; text-shadow: 0 0 8px var(--accent-green); }
 .ticker-item .time { color: var(--text-muted); font-size: 0.85rem; font-weight: 400; }
 
-/* --- PROFILE GRID --- */
+/* --- PROFILE GRID (WHITE CARDS ON DARK BACKGROUND) --- */
 .profile-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); 
@@ -424,26 +424,27 @@ main {
 }
 
 .profile-card {
-    background: var(--bg-card);
-    border-radius: 20px;
+    background: #FFFFFF; /* WHITE BACKGROUND */
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid var(--border-color);
+    border: 1px solid #E2E8F0;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     text-align: left;
     display: flex;
     flex-direction: column;
+    color: #000000; /* BLACK TEXT */
 }
 
 .profile-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
-    border-color: var(--primary-blue);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
 }
 
 .card-image-container {
     position: relative;
     height: 450px; 
     width: 100%;
+    background-color: #F1F5F9; /* Light gray for the image container */
 }
 
 .card-image-container img {
@@ -458,8 +459,8 @@ main {
     display: flex;
     align-items: center;
     padding: 12px 15px;
-    border-bottom: 1px solid var(--border-color);
-    background: rgba(11, 19, 32, 0.5);
+    border-bottom: 1px solid #E2E8F0;
+    background: #FFFFFF;
 }
 
 .profile-icon-wrapper {
@@ -483,7 +484,7 @@ main {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--bg-card);
+    border: 2px solid #FFFFFF;
 }
 
 .active-dot {
@@ -494,7 +495,7 @@ main {
     height: 12px;
     background-color: var(--accent-green);
     border-radius: 50%;
-    border: 2px solid var(--bg-dark);
+    border: 2px solid #FFFFFF;
     box-shadow: 0 0 8px var(--accent-green);
 }
 
@@ -505,7 +506,7 @@ main {
 
 .card-header-info h3 {
     font-size: 1.1rem;
-    color: var(--text-white);
+    color: #000000; /* BLACK */
     margin-bottom: 2px;
     display: flex;
     align-items: center;
@@ -519,37 +520,37 @@ main {
     margin: 0;
 }
 
-/* --- CARD INFO (Standard Layout) --- */
+/* --- CARD INFO (BLACK TEXT) --- */
 .card-info { padding: 15px; display: flex; flex-direction: column; flex: 1; }
 
 .card-header { margin-bottom: 10px; }
-.card-header h3 { font-size: 1.4rem; color: var(--text-white); margin-bottom: 3px; }
-.card-header p { color: var(--text-muted); font-size: 0.85rem; margin: 0; }
+.card-header h3 { font-size: 1.4rem; color: #000000; margin-bottom: 3px; }
+.card-header p { color: #475569; font-size: 0.85rem; margin: 0; }
 
 .quick-stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    background: var(--bg-dark);
+    background: #F8FAFC;
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 15px;
     font-size: 0.8rem;
-    color: var(--text-light);
-    border: 1px solid var(--border-color);
+    color: #1E293B;
+    border: 1px solid #E2E8F0;
 }
 
 .bio-section { margin-bottom: 15px; }
 .bio-section h4 { color: var(--primary-blue); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px;}
 .bio-section p { 
-    color: var(--text-light); 
+    color: #334155; 
     font-size: 13px; 
     line-height: 1.4; 
     margin: 0; 
 }
 
 .intentions-box {
-    background: rgba(37, 99, 235, 0.1);
+    background: rgba(37, 99, 235, 0.05);
     border-left: 3px solid var(--primary-blue);
     padding: 12px;
     border-radius: 5px;
@@ -557,16 +558,16 @@ main {
     margin-top: auto;
 }
 
-.intentions-box h4 { color: var(--text-white); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; }
+.intentions-box h4 { color: #000000; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; }
 .intentions-box p { 
-    color: var(--text-light); 
+    color: #334155; 
     font-size: 13px; 
     line-height: 1.4; 
     margin: 0; 
     font-style: italic; 
 }
 
-/* --- NEW: LIAM'S LETTER STYLE CARD --- */
+/* --- LIAM'S LETTER STYLE CARD (WHITE VERSION) --- */
 .letter-style-card {
     border: 1px solid var(--accent-gold);
     box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
@@ -588,7 +589,7 @@ main {
     margin-bottom: 15px;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text-white);
+    color: #000000;
 }
 
 .quick-facts-strip span {
@@ -601,7 +602,7 @@ main {
 .letter-body {
     font-size: 14px;
     line-height: 1.6;
-    color: var(--text-light);
+    color: #334155;
     margin-bottom: 20px;
 }
 
