@@ -2,7 +2,6 @@
   {
     "id": 1,
     "name": "Gregory James",
-    "gender": "Man",
     "age": 36,
     "location": "Toronto, Canada 🇨🇦",
     "profession": "Engineer & Businessman",
@@ -13,12 +12,12 @@
     "intentions": "I am ready to travel and meet your family. I believe in showing genuine love, respect, care and commitment. I want to build a happy family and a lasting marriage with the right woman. 💖 I AM HERE FOR TRUE LOVE, NOT GAMES. Serious women only! 💍",
     "goal": "",
     "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop",
-    "status": "Active Now"
+    "status": "Active Now",
+    "layout": "standard"
   },
   {
     "id": 2,
     "name": "Mark Greenwood",
-    "gender": "Man",
     "age": 28,
     "location": "New York, USA 🇺🇸",
     "profession": "Accountant & Car Dealer 🚘",
@@ -29,12 +28,12 @@
     "intentions": "Travelling to meet the right woman and her family is not a problem for me. I am ready to love, care for and support my future wife and family.",
     "goal": "I want a peaceful, happy family built on love, trust, respect, loyalty and understanding. 💍 SERIOUS RELATIONSHIP ONLY – I AM LOOKING FOR TRUE LOVE AND MARRIAGE, NOT CASUAL DATING.",
     "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop",
-    "status": "Active Now"
+    "status": "Active Now",
+    "layout": "standard"
   },
   {
     "id": 3,
     "name": "Alexander Robertson",
-    "gender": "Man",
     "age": 34,
     "location": "Las Vegas, USA 🇺🇸",
     "profession": "Businessman & CEO of JC Holdings Ltd.",
@@ -45,12 +44,12 @@
     "intentions": "I am not interested in casual relationships or playing games. I want true love, a happy family and a lifelong commitment with the right woman.",
     "goal": "❤️ SERIOUS WOMEN ONLY – LET'S BUILD A BEAUTIFUL FUTURE TOGETHER!",
     "image": "alexander.jpg",
-    "status": "Active Now"
+    "status": "Active Now",
+    "layout": "standard"
   },
   {
     "id": 4,
     "name": "Jason Gift",
-    "gender": "Man",
     "age": 34,
     "location": "Toronto, Canada 🇨🇦",
     "profession": "Car Dealer & Economist 🚘",
@@ -61,12 +60,12 @@
     "intentions": "I'M NOT HERE FOR TEMPORARY LOVE. I'M LOOKING FOR A PARTNER TO SHARE A LIFETIME WITH. ❤️💍",
     "goal": "Love, honesty, respect, emotional support and a commitment to building a peaceful home together.",
     "image": "jason.jpg",
-    "status": "Active Now"
+    "status": "Active Now",
+    "layout": "standard"
   },
   {
     "id": 5,
     "name": "Min-jun",
-    "gender": "Man",
     "age": 25,
     "location": "Ontario, Canada 🇨🇦",
     "profession": "Working Professional",
@@ -77,6 +76,26 @@
     "intentions": "I am here for a serious relationship that can eventually lead to marriage. I am open to travelling to any country to meet someone special. I don't entertain games, dishonesty, fake promises, or people who are not serious. I value my time and expect the same respect in return.",
     "goal": "Love requires honesty, loyalty, understanding, and commitment. I am not looking for perfection; I am looking for a genuine woman with whom I can build a beautiful future together. ❤️",
     "image": "minjun.jpg",
-    "status": "Active Now"
+    "status": "Active Now",
+    "layout": "standard"
+  },
+  {
+    "id": 6,
+    "name": "Liam Collins",
+    "age": 35,
+    "location": "New York, USA 🇺🇸",
+    "profession": "Engineer",
+    "children": "1 child",
+    "religion": "Christian",
+    "hiv": "Negative",
+    "sexuality": "Straight",
+    "maritalStatus": "Divorced",
+    "lookingFor": "I am a loving, honest, and straightforward man looking for a serious relationship that will lead to marriage. I want a mature, understanding, and loyal woman who is ready for commitment. I am willing to introduce the right woman to my parents and entire family. Any religion is welcome; good character and mutual respect matter most. Video calls are important to me.",
+    "aboutMe": "",
+    "intentions": "❤️ No games, no time-wasting, just genuine love and commitment! 💍",
+    "goal": "",
+    "image": "liam.jpg",
+    "status": "Active Now",
+    "layout": "letter"
   }
 ]
