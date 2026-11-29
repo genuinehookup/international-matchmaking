@@ -13,8 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // MODALS
     const locationModal = document.getElementById('locationModal');
     const closeLocationBtn = document.getElementById('closeLocationBtn');
-    
-    // FAQ ELEMENTS
     const faqBtn = document.getElementById('faqBtn');
     const faqModal = document.getElementById('faqModal');
     const closeFaqBtn = document.getElementById('closeFaqBtn');
@@ -54,20 +52,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- START BUTTON LOGIC ---
     if (startBtn) {
         startBtn.addEventListener('click', async () => {
-            // 1. Hide landing page and static title
             landingHero.classList.add('hidden');
             if (titleTicker) titleTicker.classList.add('hidden');
-            
-            // 2. Show main content
             mainContent.classList.remove('hidden');
-            
-            // 3. Show the Location link in the header
             if (locationBtn) locationBtn.classList.remove('hidden');
-            
-            // 4. Scroll to top
             window.scrollTo(0, 0); 
 
-            // 5. Load the profiles immediately
             try {
                 const response = await fetch('profiles.json');
                 if (!response.ok) throw new Error("Could not load profiles.json.");
@@ -108,13 +98,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // FAQ Accordion Logic
     const faqQuestions = document.querySelectorAll('.faq-question');
     faqQuestions.forEach(question => {
         question.addEventListener('click', function() {
             const parent = this.parentElement;
             parent.classList.toggle('active');
-            
             faqQuestions.forEach(q => {
                 if (q !== this && q.parentElement.classList.contains('active')) {
                     q.parentElement.classList.remove('active');
@@ -162,7 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await fetch('https://randomuser.me/api/?results=50');
             const data = await response.json();
-            
             let slidesHTML = '';
 
             data.results.forEach((user) => {
@@ -184,18 +171,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 `;
             });
-
             testimonialTrack.innerHTML = slidesHTML + slidesHTML;
-
         } catch (error) {
             console.error("Could not load testimonials", error);
         }
     }
 
-    // Load testimonials immediately on page load (since they are on landing page)
     loadTestimonials();
 
-    // --- LIVE TICKER DATA ---
+    // --- LIVE TICKER ---
     const firstNames = ["David", "James", "Michael", "John", "Robert", "William", "Richard", "Joseph", "Thomas", "Charles", "Sarah", "Emma", "Olivia", "Sophia", "Isabella", "Mia", "Charlotte", "Amelia", "Harper", "Evelyn"];
     const lastNames = ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin"];
     const times = ["just now", "1 min ago", "3 mins ago", "5 mins ago", "12 mins ago", "30 mins ago", "1 hour ago", "2 hours ago"];
@@ -213,13 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function createTickerSlides() {
         const track = document.getElementById('tickerTrack');
         if (!track) return;
-
         let slidesHTML = '';
         for (let i = 0; i < 15; i++) {
             const man = getRandomName();
             const woman = getRandomName().split(' ')[0]; 
             const time = getRandomTime();
-            
             slidesHTML += `
                 <div class="ticker-item">
                     <span class="dot">🟢</span>
@@ -228,11 +210,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
         }
-        
         track.innerHTML = slidesHTML + slidesHTML;
     }
 
-    // --- HOW IT WORKS LOGIC ---
+    // --- HOW IT WORKS ---
     howItWorksBtn.addEventListener('click', (e) => {
         e.preventDefault(); 
         howItWorksModal.classList.remove('hidden');
@@ -242,9 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
         howItWorksModal.classList.add('hidden');
     });
 
-    // --- FLOATING CONTACT BUTTON LOGIC ---
+    // --- FLOATING CONTACT ---
     const contactMessage = encodeURIComponent("Hello Management, I am on the International-Matchmaking website and I have a question.");
-    
     floatWhatsapp.href = `https://wa.me/${DIRECTOR_WHATSAPP}?text=${contactMessage}`;
     floatTelegram.href = `https://t.me/${DIRECTOR_TELEGRAM}`; 
     floatEmail.href = `mailto:${DIRECTOR_EMAIL}?subject=Question about International-Matchmaking`;
@@ -260,12 +240,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- CHECKBOX LOGIC (Terms) ---
+    // --- CHECKBOX LOGIC ---
     agreeCheckbox.addEventListener('change', function() {
         proceedBtn.disabled = !this.checked;
     });
 
-    // --- DISPLAY MATCHES (The Men) ---
+    // --- DISPLAY MATCHES (The Logic for Different Layouts) ---
     function displayMatches(matches) {
         const grid = document.getElementById('profileGrid');
         grid.innerHTML = ''; 
@@ -274,85 +254,133 @@ document.addEventListener('DOMContentLoaded', () => {
 
         matches.forEach(profile => {
             const card = document.createElement('div');
-            card.className = 'profile-card';
             
-            card.innerHTML = `
-                <div class="card-top-bar">
-                    <div class="profile-icon-wrapper">
-                        <div class="profile-icon-ring">
-                            <img class="profile-icon-img" src="${profile.image}" alt="${profile.name}">
-                        </div>
-                        <div class="active-dot"></div>
-                    </div>
-                    <div class="card-header-info">
-                        <h3>${profile.name} <span style="color: var(--accent-gold); font-size: 0.9rem;">🛡️</span></h3>
-                        <p class="active-text">Active Now</p>
-                    </div>
-                </div>
-
-                <div class="card-image-container">
-                    <img src="${profile.image}" alt="${profile.name}">
-                </div>
+            // IF THE PROFILE HAS LAYOUT "LETTER", USE SPECIAL DESIGN
+            if (profile.layout === "letter") {
+                card.className = 'profile-card letter-style-card';
                 
-                <div class="card-info">
-                    <div class="card-header">
-                        <h3>${profile.name}, ${profile.age}</h3>
-                        <p>📍 ${profile.location} | 💼 ${profile.profession}</p>
+                // Convert HIV to simple language
+                let hivText = profile.hiv || "Unknown";
+                if (hivText === "Negative") hivText = "Negative (No disease)";
+                if (hivText === "Positive") hivText = "Positive (Sick)";
+
+                card.innerHTML = `
+                    <div class="card-top-bar">
+                        <div class="profile-icon-wrapper">
+                            <div class="profile-icon-ring">
+                                <img class="profile-icon-img" src="${profile.image}" alt="${profile.name}">
+                            </div>
+                            <div class="active-dot"></div>
+                        </div>
+                        <div class="card-header-info">
+                            <h3>${profile.name} <span style="color: var(--accent-gold); font-size: 0.9rem;">🛡️</span></h3>
+                            <p class="active-text">Active Now</p>
+                        </div>
+                    </div>
+
+                    <div class="card-image-container">
+                        <img src="${profile.image}" alt="${profile.name}">
                     </div>
                     
-                    <div class="quick-stats">
-                        <div>✝️ ${profile.religion}</div>
-                        <div>👶 ${profile.children}</div>
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>${profile.name}, ${profile.age}</h3>
+                            <p>📍 ${profile.location}</p>
+                        </div>
+
+                        <!-- THE NEW QUICK FACTS STRIP -->
+                        <div class="quick-facts-strip">
+                            <span>💼 ${profile.profession}</span>
+                            <span>🩺 HIV: ${hivText}</span>
+                            <span>💍 ${profile.maritalStatus}</span>
+                            <span>👶 ${profile.children}</span>
+                            <span>✝️ ${profile.religion}</span>
+                            <span>💕 ${profile.sexuality}</span>
+                        </div>
+
+                        <!-- THE LETTER STYLE TEXT -->
+                        <div class="letter-body">
+                            <p><strong>About Me:</strong><br>${profile.lookingFor}</p>
+                            <p><strong>My Intentions:</strong><br>${profile.intentions}</p>
+                        </div>
+
+                        <button class="btn-contact" onclick="openConnectForm('${profile.name}')">Connect</button>
+                    </div>
+                `;
+            } else {
+                // STANDARD LAYOUT FOR EVERYONE ELSE
+                card.className = 'profile-card';
+                card.innerHTML = `
+                    <div class="card-top-bar">
+                        <div class="profile-icon-wrapper">
+                            <div class="profile-icon-ring">
+                                <img class="profile-icon-img" src="${profile.image}" alt="${profile.name}">
+                            </div>
+                            <div class="active-dot"></div>
+                        </div>
+                        <div class="card-header-info">
+                            <h3>${profile.name} <span style="color: var(--accent-gold); font-size: 0.9rem;">🛡️</span></h3>
+                            <p class="active-text">Active Now</p>
+                        </div>
                     </div>
 
-                    <div class="bio-section">
-                        <h4>❤️ What I am looking for</h4>
-                        <p>${profile.lookingFor}</p>
+                    <div class="card-image-container">
+                        <img src="${profile.image}" alt="${profile.name}">
                     </div>
+                    
+                    <div class="card-info">
+                        <div class="card-header">
+                            <h3>${profile.name}, ${profile.age}</h3>
+                            <p>📍 ${profile.location} | 💼 ${profile.profession}</p>
+                        </div>
+                        
+                        <div class="quick-stats">
+                            <div>✝️ ${profile.religion}</div>
+                            <div>👶 ${profile.children}</div>
+                        </div>
 
-                    ${profile.aboutMe ? `
-                    <div class="bio-section">
-                        <h4>🌹 A Little About Me</h4>
-                        <p>${profile.aboutMe}</p>
-                    </div>` : ''}
+                        <div class="bio-section">
+                            <h4>❤️ What I am looking for</h4>
+                            <p>${profile.lookingFor}</p>
+                        </div>
 
-                    <div class="intentions-box">
-                        <h4>✈️ My Intentions</h4>
-                        <p>${profile.intentions}</p>
+                        ${profile.aboutMe ? `
+                        <div class="bio-section">
+                            <h4>🌹 A Little About Me</h4>
+                            <p>${profile.aboutMe}</p>
+                        </div>` : ''}
+
+                        <div class="intentions-box">
+                            <h4>✈️ My Intentions</h4>
+                            <p>${profile.intentions}</p>
+                        </div>
+
+                        ${profile.goal ? `
+                        <div class="bio-section" style="margin-top: 15px;">
+                            <h4>💖 My Goal</h4>
+                            <p>${profile.goal}</p>
+                        </div>` : ''}
+
+                        <button class="btn-contact" onclick="openConnectForm('${profile.name}')">Connect</button>
                     </div>
-
-                    ${profile.goal ? `
-                    <div class="bio-section" style="margin-top: 15px;">
-                        <h4>💖 My Goal</h4>
-                        <p>${profile.goal}</p>
-                    </div>` : ''}
-
-                    <button class="btn-contact" onclick="openConnectForm('${profile.name}')">Connect</button>
-                </div>
-            `;
+                `;
+            }
             
             grid.appendChild(card);
         });
     }
 
-    // --- CONNECT LOGIC (Terms First, then Form) ---
+    // --- CONNECT LOGIC ---
     window.openConnectForm = function(profileName) {
         currentProfileName = profileName;
-        
-        // 1. Show the Terms Modal first
         termsModal.classList.remove('hidden');
         
-        // 2. Setup the Proceed button to show the Form when clicked
         proceedBtn.onclick = function() {
-            termsModal.classList.add('hidden'); // Hide Terms
-            
-            // Setup the form modal
+            termsModal.classList.add('hidden'); 
             connectModalTitle.innerHTML = `Request Connection with ${currentProfileName}`;
             connectFormStep.classList.remove('hidden');
             paymentStep.classList.add('hidden');
             connectSendStep.classList.add('hidden');
-            
-            // Show the form modal
             connectModal.classList.remove('hidden');
         };
     };
@@ -372,14 +400,12 @@ document.addEventListener('DOMContentLoaded', () => {
             alert("Please write a short description about yourself.");
             return;
         }
-
         connectFormStep.classList.add('hidden');
         paymentStep.classList.remove('hidden');
     });
 
     confirmPackageBtn.addEventListener('click', function() {
         const selectedPackage = document.querySelector('input[name="package"]:checked').value;
-
         const fullName = document.getElementById('c_fullName').value;
         const age = document.getElementById('c_age').value;
         const gender = document.getElementById('c_gender').value;
@@ -414,11 +440,9 @@ ${about}`;
         document.getElementById('sendWhatsapp').onclick = () => {
             window.open(`https://wa.me/${DIRECTOR_WHATSAPP}?text=${encodedMessage}`, '_blank');
         };
-
         document.getElementById('sendTelegram').onclick = () => {
             window.open(`https://t.me/${DIRECTOR_TELEGRAM}`, '_blank');
         };
-
         document.getElementById('sendEmail').onclick = () => {
             const subject = encodeURIComponent(`Connection Request for ${currentProfileName} - ${selectedPackage}`);
             window.location.href = `mailto:${DIRECTOR_EMAIL}?subject=${subject}&body=${encodedMessage}`;
