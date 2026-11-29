@@ -470,17 +470,18 @@ main {
     border-color: var(--primary-blue);
 }
 
+/* --- THE FULL PHOTO FIX --- */
 .card-image-container {
     position: relative;
-    height: 350px;
+    height: 450px; /* Made taller to fit full photos */
     width: 100%;
 }
 
 .card-image-container img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top;
+    object-fit: contain; /* This makes the FULL photo visible, no cropping */
+    object-position: center;
 }
 
 /* --- PROFILE TOP BAR --- */
