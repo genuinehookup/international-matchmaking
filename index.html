@@ -8,7 +8,7 @@
 </head>
 <body>
 
-    <!-- FIXED HEADER (Floating Photo, Static Title, Links) -->
+    <!-- FIXED HEADER (Floating Photo & Links) -->
     <div class="top-bar">
         <div class="floating-director-wrapper" onclick="document.getElementById('locationBtn').click();">
             <img src="director.jpg" alt="Director Aggrey" class="floating-director-img" onerror="this.src='https://ui-avatars.com/api/?name=Director+Aggrey&background=2563EB&color=fff&size=150'">
@@ -22,16 +22,12 @@
         </div>
     </div>
 
-    <!-- STATIC TITLE (No more sliding) -->
-    <div class="title-ticker-container" id="titleTicker">
-        <div class="title-ticker-track static-title">
-            <div class="title-ticker-item">
-                <div class="love-frame-small">❤</div> INTERNATIONAL-MATCHMAKING
-            </div>
-        </div>
+    <!-- NEW: SMALL FIXED TITLE (Only on Landing Page) -->
+    <div class="small-fixed-title" id="smallTitle">
+        ❤ INTERNATIONAL-MATCHMAKING
     </div>
 
-    <!-- LANDING PAGE HERO (Stand-alone screen with Testimonials) -->
+    <!-- LANDING PAGE HERO -->
     <section class="landing-hero" id="landingHero">
         <div class="hero-overlay">
             <h1>Global Matchmaking Platform</h1>
@@ -55,7 +51,7 @@
             <p>Scroll down to see verified members who are active online right now.</p>
         </div>
 
-        <!-- RESULTS SECTION (Profiles appear immediately) -->
+        <!-- RESULTS SECTION -->
         <div id="resultsContainer" class="results-section">
             <h2 id="resultsGreeting">Our Verified Men</h2>
             
@@ -152,7 +148,7 @@
         </div>
     </div>
 
-    <!-- TERMS AND CONDITIONS MODAL (Triggered by Connect) -->
+    <!-- TERMS AND CONDITIONS MODAL -->
     <div id="termsModal" class="modal-overlay hidden">
         <div class="modal-content">
             <div class="modal-icon">🛑</div>
@@ -210,8 +206,8 @@
                     <div class="input-group">
                         <label>HIV Status</label>
                         <select id="c_hiv">
-                            <option value="Negative">Negative</option>
-                            <option value="Positive">Positive</option>
+                            <option value="Negative">Negative (No disease)</option>
+                            <option value="Positive">Positive (Sick)</option>
                             <option value="Prefer not to say">Prefer not to say</option>
                         </select>
                     </div>
