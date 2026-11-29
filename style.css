@@ -116,7 +116,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* --- STATIC TITLE (No more sliding) --- */
+/* --- STATIC TITLE --- */
 .title-ticker-container {
     position: fixed;
     top: 100px;
@@ -445,7 +445,7 @@ main {
 .ticker-item .dot { color: var(--accent-green); font-size: 1.2rem; text-shadow: 0 0 8px var(--accent-green); }
 .ticker-item .time { color: var(--text-muted); font-size: 0.85rem; font-weight: 400; }
 
-/* --- PROFILE GRID (2 COLUMNS ON DESKTOP & 13PX TEXT) --- */
+/* --- PROFILE GRID --- */
 .profile-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); 
@@ -549,7 +549,7 @@ main {
     margin: 0;
 }
 
-/* --- CARD INFO (13PX TEXT) --- */
+/* --- CARD INFO (Standard Layout) --- */
 .card-info { padding: 15px; display: flex; flex-direction: column; flex: 1; }
 
 .card-header { margin-bottom: 10px; }
@@ -596,10 +596,58 @@ main {
     font-style: italic; 
 }
 
-/* --- THE NEW RED CONNECT BUTTON --- */
+/* --- NEW: LIAM'S LETTER STYLE CARD --- */
+.letter-style-card {
+    border: 1px solid var(--accent-gold);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+}
+
+.letter-style-card:hover {
+    border-color: var(--accent-gold);
+    box-shadow: 0 15px 40px rgba(245, 158, 11, 0.3);
+}
+
+.quick-facts-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.quick-facts-strip span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.letter-body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.letter-body p {
+    margin-bottom: 12px;
+}
+
+.letter-body strong {
+    color: var(--accent-gold);
+    font-size: 0.95rem;
+}
+
+/* --- RED CONNECT BUTTON --- */
 .btn-contact {
     width: 100%;
-    background-color: #FF0000; /* RED */
+    background-color: #FF0000; 
     border: 2px solid #FF0000;
     color: var(--text-white);
     padding: 12px;
@@ -610,6 +658,7 @@ main {
     transition: all 0.3s;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    margin-top: auto;
 }
 
 .btn-contact:hover {
@@ -632,7 +681,7 @@ main {
 
 .btn-secondary:hover { background: var(--text-white); color: var(--bg-dark); }
 
-/* --- LOCATION MODAL (Footer Popup) --- */
+/* --- LOCATION MODAL --- */
 .location-modal-content {
     border-top: 4px solid var(--primary-blue);
     max-width: 500px;
@@ -675,7 +724,7 @@ main {
     color: var(--primary-blue);
 }
 
-/* --- FAQ MODAL (Accordion Style) --- */
+/* --- FAQ MODAL --- */
 .faq-modal-content {
     border-top: 4px solid var(--primary-blue);
     max-width: 700px;
@@ -753,7 +802,7 @@ main {
     max-height: 300px; 
 }
 
-/* --- MODALS --- */
+/* --- MODALS (Terms & Connect) --- */
 .modal-overlay {
     position: fixed;
     top: 0;
