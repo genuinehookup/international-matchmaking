@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <!-- NEW: SMALL FIXED TITLE (Only on Landing Page) -->
+    <!-- SMALL FIXED TITLE -->
     <div class="small-fixed-title" id="smallTitle">
         ❤ INTERNATIONAL-MATCHMAKING
     </div>
@@ -44,7 +44,7 @@
         </div>
     </section>
 
-    <!-- MAIN DASHBOARD (Hidden until START is clicked) -->
+    <!-- MAIN DASHBOARD -->
     <main id="mainContent" class="hidden">
         <div class="hero-text" id="heroText">
             <h1>Meet Singles Who Are <br><span>Serious About Connecting</span></h1>
@@ -182,15 +182,16 @@
         <div class="modal-content connect-modal-content">
             <h2 id="connectModalTitle">Request Connection</h2>
             
+            <!-- STEP 1: SIMPLE SINGLE-COLUMN FORM -->
             <div id="connectFormStep">
-                <div class="form-grid">
+                <div class="connect-form-simple">
                     <div class="input-group">
                         <label>Full Names</label>
-                        <input type="text" id="c_fullName" placeholder="Your full name" required>
+                        <input type="text" id="c_fullName" placeholder="Enter your full name" required>
                     </div>
                     <div class="input-group">
                         <label>Age</label>
-                        <input type="number" id="c_age" placeholder="Your age" required>
+                        <input type="number" id="c_age" placeholder="Enter your age" required>
                     </div>
                     <div class="input-group">
                         <label>Gender</label>
@@ -223,17 +224,18 @@
                         <label>Location (City, Country)</label>
                         <input type="text" id="c_location" placeholder="e.g. Nairobi, Kenya" required>
                     </div>
+                    <div class="input-group">
+                        <label>About You (Max 800 characters)</label>
+                        <textarea id="c_about" rows="4" maxlength="800" placeholder="Describe yourself and what you are looking for..." required></textarea>
+                        <small id="charCount" style="color: var(--text-muted); text-align: right; display: block; margin-top: 5px;">0 / 800 characters</small>
+                    </div>
                 </div>
 
-                <div class="input-group full-width" style="margin-top: 15px;">
-                    <label>About You (Max 800 characters)</label>
-                    <textarea id="c_about" rows="4" maxlength="800" placeholder="Describe yourself and what you are looking for..." required></textarea>
-                    <small id="charCount" style="color: var(--text-muted); text-align: right; display: block; margin-top: 5px;">0 / 800 characters</small>
-                </div>
-
-                <button type="button" id="previewBtn" class="btn-primary" style="margin-top: 20px;">Submit</button>
+                <!-- THE RED SUBMIT BUTTON -->
+                <button type="button" id="previewBtn" class="btn-submit-red">Submit</button>
             </div>
 
+            <!-- STEP 2: PAYMENT PACKAGE -->
             <div id="paymentStep" class="hidden">
                 <h3 style="color: var(--primary-blue); margin-bottom: 20px; text-align: center;">Select Your Connection Package</h3>
                 
@@ -275,6 +277,7 @@
                 </div>
             </div>
 
+            <!-- STEP 3: SEND OPTIONS -->
             <div id="connectSendStep" class="hidden">
                 <p style="text-align: center; margin-bottom: 20px; color: var(--text-light); font-size: 1.05rem;">Your profile is ready! Please choose how you would like to submit it:</p>
                 
