@@ -30,7 +30,7 @@ body {
     scroll-behavior: smooth;
 }
 
-/* --- TOP BAR (Floating Photo & Links) --- */
+/* --- TOP BAR --- */
 .top-bar {
     position: fixed;
     top: 0;
@@ -116,7 +116,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* --- NEW: SMALL FIXED TITLE (Landing Page Only) --- */
+/* --- SMALL FIXED TITLE --- */
 .small-fixed-title {
     position: fixed;
     top: 15px;
@@ -415,7 +415,7 @@ main {
 .ticker-item .dot { color: var(--accent-green); font-size: 1.2rem; text-shadow: 0 0 8px var(--accent-green); }
 .ticker-item .time { color: var(--text-muted); font-size: 0.85rem; font-weight: 400; }
 
-/* --- PROFILE GRID (WHITE CARDS ON DARK BACKGROUND) --- */
+/* --- PROFILE GRID (WHITE CARDS) --- */
 .profile-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); 
@@ -424,7 +424,7 @@ main {
 }
 
 .profile-card {
-    background: #FFFFFF; /* WHITE BACKGROUND */
+    background: #FFFFFF;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid #E2E8F0;
@@ -432,7 +432,7 @@ main {
     text-align: left;
     display: flex;
     flex-direction: column;
-    color: #000000; /* BLACK TEXT */
+    color: #000000;
 }
 
 .profile-card:hover {
@@ -444,7 +444,7 @@ main {
     position: relative;
     height: 450px; 
     width: 100%;
-    background-color: #F1F5F9; /* Light gray for the image container */
+    background-color: #F1F5F9;
 }
 
 .card-image-container img {
@@ -506,7 +506,7 @@ main {
 
 .card-header-info h3 {
     font-size: 1.1rem;
-    color: #000000; /* BLACK */
+    color: #000000;
     margin-bottom: 2px;
     display: flex;
     align-items: center;
@@ -520,7 +520,7 @@ main {
     margin: 0;
 }
 
-/* --- CARD INFO (BLACK TEXT) --- */
+/* --- CARD INFO --- */
 .card-info { padding: 15px; display: flex; flex-direction: column; flex: 1; }
 
 .card-header { margin-bottom: 10px; }
@@ -567,7 +567,7 @@ main {
     font-style: italic; 
 }
 
-/* --- LIAM'S LETTER STYLE CARD (WHITE VERSION) --- */
+/* --- LIAM'S LETTER STYLE --- */
 .letter-style-card {
     border: 1px solid var(--accent-gold);
     box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
@@ -807,25 +807,87 @@ main {
 .connect-modal-content {
     max-width: 750px;
     border-top: 4px solid var(--primary-blue);
+    padding: 30px;
 }
 
 .connect-modal-content h2 {
     color: var(--primary-blue);
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     font-size: 1.5rem;
 }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+/* --- THE SIMPLE SINGLE-COLUMN FORM --- */
+.connect-form-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
     text-align: left;
+    width: 100%;
 }
 
-.full-width {
-    grid-column: span 2;
+.connect-form-simple .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
 }
 
+.connect-form-simple label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.connect-form-simple input, 
+.connect-form-simple select, 
+.connect-form-simple textarea {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.3s;
+}
+
+.connect-form-simple input:focus, 
+.connect-form-simple select:focus, 
+.connect-form-simple textarea:focus {
+    border-color: var(--primary-blue);
+}
+
+.connect-form-simple textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* --- THE RED SUBMIT BUTTON --- */
+.btn-submit-red {
+    background-color: #FF0000;
+    color: var(--text-white);
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+.btn-submit-red:hover {
+    background-color: #CC0000;
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* --- OTHER STYLES --- */
 .how-it-works-content {
     border-top: 4px solid var(--primary-blue);
     max-width: 650px;
@@ -1218,8 +1280,6 @@ main {
     .modal-content { padding: 20px; }
     .modal-content h2 { font-size: 1.3rem; }
     .modal-body { padding: 12px; }
-    .form-grid { grid-template-columns: 1fr; }
-    .full-width { grid-column: span 1; }
     .step-item { flex-direction: column; text-align: center; align-items: center; }
     .package-options { grid-template-columns: 1fr; }
     
