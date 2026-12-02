@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const landingHero = document.getElementById('landingHero');
     const mainContent = document.getElementById('mainContent');
     const locationBtn = document.getElementById('locationBtn');
-    const smallTitle = document.getElementById('smallTitle'); // NEW SMALL TITLE
+    const smallTitle = document.getElementById('smallTitle');
 
     // MODALS
     const locationModal = document.getElementById('locationModal');
@@ -41,8 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const floatTelegram = document.getElementById('floatTelegram');
     const floatEmail = document.getElementById('floatEmail');
 
-    // DIRECTOR'S CONTACT DETAILS
-    const DIRECTOR_WHATSAPP = "447828793007"; 
+    // DIRECTOR'S CONTACT DETAILS (UPDATED WHATSAPP NUMBER)
+    const DIRECTOR_WHATSAPP = "15878145584"; 
     const DIRECTOR_TELEGRAM = "Contactadminaggrey"; 
     const DIRECTOR_EMAIL = "genuinehookupconnection@gmail.com";
 
@@ -52,20 +52,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- START BUTTON LOGIC ---
     if (startBtn) {
         startBtn.addEventListener('click', async () => {
-            // 1. Hide landing page and small title
             landingHero.classList.add('hidden');
             if (smallTitle) smallTitle.classList.add('hidden');
-            
-            // 2. Show main content
             mainContent.classList.remove('hidden');
-            
-            // 3. Show the Location link
             if (locationBtn) locationBtn.classList.remove('hidden');
-            
-            // 4. Scroll to top
             window.scrollTo(0, 0); 
 
-            // 5. Load profiles
             try {
                 const response = await fetch('profiles.json');
                 if (!response.ok) throw new Error("Could not load profiles.json.");
