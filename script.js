@@ -10,6 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const locationBtn = document.getElementById('locationBtn');
     const smallTitle = document.getElementById('smallTitle');
 
+    // TIKTOK FLOW ELEMENTS
+    const tiktokModal = document.getElementById('tiktokModal');
+    const tiktokEnterBtn = document.getElementById('tiktokEnterBtn');
+    const sweetMessageScreen = document.getElementById('sweetMessageScreen');
+    const proceedToMatchesBtn = document.getElementById('proceedToMatchesBtn');
+
     // MODALS
     const locationModal = document.getElementById('locationModal');
     const closeLocationBtn = document.getElementById('closeLocationBtn');
@@ -49,9 +55,23 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentProfileName = "";
     let allProfilesData = [];
     
-    // --- START BUTTON LOGIC ---
-    if (startBtn) {
-        startBtn.addEventListener('click', async () => {
+    // --- CHECK FOR TIKTOK SOURCE ---
+    const urlParams = new URLSearchParams(window.location.search);
+    const source = urlParams.get('source');
+    
+    if (source === 'tiktok') {
+        // Show TikTok Modal immediately
+        tiktokModal.classList.remove('hidden');
+        
+        // When they click ENTER NOW
+        tiktokEnterBtn.addEventListener('click', () => {
+            tiktokModal.classList.add('hidden');
+            sweetMessageScreen.classList.remove('hidden');
+        });
+        
+        // When they click PROCEED on the sweet message
+        proceedToMatchesBtn.addEventListener('click', async () => {
+            sweetMessageScreen.classList.add('hidden');
             landingHero.classList.add('hidden');
             if (smallTitle) smallTitle.classList.add('hidden');
             mainContent.classList.remove('hidden');
@@ -68,6 +88,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 alert("Error loading profiles: " + error.message);
             }
         });
+    } else {
+        // Normal flow for non-TikTok visitors
+        if (startBtn) {
+            startBtn.addEventListener('click', async () => {
+                landingHero.classList.add('hidden');
+                if (smallTitle) smallTitle.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                if (locationBtn) locationBtn.classList.remove('hidden');
+                window.scrollTo(0, 0); 
+
+                try {
+                    const response = await fetch('profiles.json');
+                    if (!response.ok) throw new Error("Could not load profiles.json.");
+                    allProfilesData = await response.json();
+                    displayMatches(allProfilesData);
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("Error loading profiles: " + error.message);
+                }
+            });
+        }
     }
 
     // --- LOCATION MODAL LOGIC ---
